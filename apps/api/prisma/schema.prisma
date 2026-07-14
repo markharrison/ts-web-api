@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // Local MVP uses SQLite. For Azure SQL, change this to "sqlserver" and
+  // provide a SQL Server DATABASE_URL before generating a production migration.
+  provider = "sqlite"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id                         String   @id @default(cuid())
+  githubId                   String   @unique
+  username                   String
+  avatarUrl                  String?
+  role                       Role     @default(USER)
+  githubAccessTokenEncrypted String?
+  githubRefreshTokenEncrypted String?
+  githubTokenScopes          String?
+  githubTokenUpdatedAt       DateTime?
+  createdAt                  DateTime @default(now())
+}
